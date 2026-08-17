@@ -1,0 +1,30 @@
+//
+// _sidebar-profile.scss
+//
+
+.vertical-menu {
+  .sidebar-profile {
+    color: $gray-700;
+
+    .sidebar-profile-name {
+      font-weight: 600;
+    }
+
+    .sidebar-profile-role {
+      margin-bottom: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6c757d;
+    }
+
+    .user-img {
+      display: inline-block;
+
+      img {
+        padding: 6px;
+        border: 2px dashed $primary;
+        object-fit: cover;
+      }
+    }
+  }
+}

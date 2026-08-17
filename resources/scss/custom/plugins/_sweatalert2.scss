@@ -1,0 +1,140 @@
+
+//
+//  Sweetalert2
+//
+
+.swal2-container {
+  .swal2-title{
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--#{$prefix}body-color);
+
+    &.text-dark {
+      color: #000 !important;
+    }
+  }
+  .swal2-popup{
+    background-color: var(--#{$prefix}secondary-bg);
+    background: url("//subtlepatterns2015.subtlepatterns.netdna-cdn.com/patterns/geometry.png") var(--#{$prefix}secondary-bg) !important;
+  }
+}
+
+.swal2-icon{
+  &.swal2-question{
+    border-color: $info;
+    color: $info;
+  }
+  &.swal2-success {
+    [class^=swal2-success-line]{
+      background-color: $success;
+    }
+
+    .swal2-success-ring{
+      border-color: rgba($success, 0.3);
+    }
+  }
+  &.swal2-warning{
+    border-color: $warning;
+    color: $warning;
+  }
+}
+
+.swal2-styled{
+  &:focus{
+    box-shadow: none;
+  }
+}
+
+.swal2-actions {
+  &.swal2-actions-gap {
+    gap: 0.5rem;
+  }
+
+  .swal2-styled.btn {
+    margin: 0;
+    padding: 0.47rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    box-shadow: none;
+
+    &.btn-primary {
+      background-color: $primary !important;
+      border-color: $primary !important;
+      color: $white !important;
+    }
+
+    &.btn-secondary {
+      background-color: $secondary !important;
+      border-color: $secondary !important;
+      color: $white !important;
+    }
+  }
+}
+
+.swal2-content{
+  font-size: 16px;
+  color: var(--#{$prefix}body-color);
+}
+
+.swal2-progress-steps {
+  .swal2-progress-step{
+    background: $primary;
+    &.swal2-active-progress-step{
+      background: $primary;
+      &~.swal2-progress-step, &~.swal2-progress-step-line{
+        background: rgba($primary, 0.3);
+      }
+    }
+  }
+
+  .swal2-progress-step-line{
+    background: $primary;
+  }
+}
+
+.swal2-actions.swal2-loading .swal2-styled.swal2-confirm{
+  border-left-color: $primary !important;
+  border-right-color: $primary !important;
+}
+
+.swal2-html-container{
+  color: var(--#{$prefix}body-color) !important;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.swal2-popup.swal2-daftar-perusahaan {
+  padding: 1.75rem 1.5rem 1.5rem;
+  background-image: none !important;
+
+  .swal2-icon {
+    margin: 0.25rem auto 0.75rem;
+    width: 3.5rem;
+    height: 3.5rem;
+
+    .swal2-icon-content {
+      font-size: 2rem;
+    }
+  }
+
+  .swal2-title {
+    margin-bottom: 0.75rem;
+    padding: 0;
+  }
+
+  .swal2-html-container {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .swal2-actions {
+    margin-top: 1.25rem;
+  }
+}
+
+.swal2-icon.swal2-info {
+  border-color: rgba($info, 0.35);
+  color: $info;
+}

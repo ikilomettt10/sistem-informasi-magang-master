@@ -1,0 +1,602 @@
+//
+// _detail-page.scss
+//
+
+.detail-page {
+  color: #475569;
+
+  h5 {
+    color: #334155;
+  }
+
+  .detail-meta {
+    color: #64748b;
+
+    strong {
+      color: #334155;
+    }
+  }
+
+  .detail-subtitle {
+    color: #94a3b8;
+  }
+
+  .detail-info-table {
+    th {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    td {
+      color: #475569;
+    }
+  }
+
+  .detail-empty-text {
+    color: #64748b;
+  }
+}
+
+.detail-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+
+  > form {
+    display: inline;
+    margin: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    > .btn,
+    > a.btn,
+    > form,
+    > form .btn {
+      width: 100%;
+      margin: 0;
+    }
+
+    > form {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .detail-page-header-actions {
+    width: 100%;
+
+    > .btn,
+    > form,
+    > form .btn {
+      width: 100%;
+    }
+  }
+}
+
+.dokumen-pdf-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+
+  @media (max-width: 767.98px) {
+    font-size: 2rem;
+  }
+}
+
+.dokumen-pendaftaran-filename,
+.dokumen-akhir-filename {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dokumen-unduh-template {
+  display: inline-block;
+  margin-top: 0.35rem;
+}
+
+.dokumen-pendaftaran-table,
+.dokumen-akhir-table {
+  // Mobile: stack each document row as a readable card
+  @media (max-width: 767.98px) {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    margin-bottom: 0;
+    border: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    > :not(caption) > * > * {
+      border-width: 0;
+      box-shadow: none;
+    }
+
+    tbody > tr {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 0 0 0.75rem;
+      padding: 0.85rem 0.9rem;
+      background: #fff;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    // Section separator (e.g. Tahap Kedua) — not a document card
+    tbody > tr.table-light,
+    tbody > tr.dokumen-section-separator {
+      margin-bottom: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      background: #f8fafc;
+      border-color: transparent !important;
+      box-shadow: none;
+      border-radius: 0.375rem;
+
+      td {
+        padding: 0 !important;
+        border: 0 !important;
+        text-align: left !important;
+      }
+    }
+
+    tbody > tr > td {
+      display: block;
+      width: 100% !important;
+      max-width: 100%;
+      min-width: 0 !important;
+      box-sizing: border-box;
+      padding: 0 !important;
+      border: 0 !important;
+      text-align: left !important;
+      white-space: normal !important;
+    }
+
+    .dokumen-info-cell .d-flex {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .dokumen-info-cell .min-w-0 {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    td.dokumen-status-cell {
+      margin-top: 0.45rem;
+      margin-bottom: 0.15rem;
+    }
+
+    td.dokumen-aksi-cell {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+      padding-top: 0.65rem !important;
+      border-top: 1px solid #f1f5f9 !important;
+      white-space: normal !important;
+      max-width: 100%;
+      min-width: 0 !important;
+
+      .btn,
+      a.btn,
+      label.btn {
+        margin: 0 !important;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .dokumen-pdf-icon {
+      font-size: 1.35rem;
+      margin-top: 0.1rem;
+    }
+
+    .dokumen-doc-title {
+      font-size: 0.9rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .dokumen-pendaftaran-filename,
+    .dokumen-akhir-filename {
+      display: block;
+      max-width: 100%;
+      margin-top: 0.35rem !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .dokumen-unduh-template {
+      margin-top: 0.45rem;
+      max-width: 100%;
+    }
+
+    .input-group {
+      max-width: 100% !important;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// Keep document cards inside the viewport on mobile
+.table-responsive:has(.dokumen-pendaftaran-table),
+.table-responsive:has(.dokumen-akhir-table),
+.dokumen-grid-responsive {
+  @media (max-width: 767.98px) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+.accordion-dokumen-anggota {
+  @media (max-width: 767.98px) {
+    &,
+    .accordion-item,
+    .accordion-collapse,
+    .accordion-body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+  }
+
+  .accordion-button {
+    gap: 0.75rem;
+  }
+
+  .accordion-dokumen-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .accordion-dokumen-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    margin-left: auto;
+    margin-right: 0.25rem;
+  }
+
+  .accordion-dokumen-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+    min-width: 2rem;
+    text-align: right;
+  }
+
+  .accordion-dokumen-progress-bar {
+    width: 96px;
+    min-width: 96px;
+    margin-bottom: 0;
+    background-color: #e2e8f0;
+  }
+
+  @media (max-width: 575.98px) {
+    .accordion-button {
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+    }
+
+    .accordion-dokumen-progress {
+      width: calc(100% - 1.5rem);
+      margin-left: 0;
+      margin-right: 1.5rem;
+      order: 3;
+    }
+
+    .accordion-dokumen-progress-bar {
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.perusahaan-detail {
+  .perusahaan-detail-header {
+    position: relative;
+  }
+
+  .perusahaan-detail-banner {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+
+    .carousel,
+    .carousel-inner,
+    .carousel-item {
+      height: 100%;
+    }
+
+    .perusahaan-detail-banner-img,
+    .perusahaan-detail-banner-image {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+  }
+
+  .perusahaan-detail-logo-wrap {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 0;
+    transform: translateY(50%);
+    z-index: 2;
+    line-height: 0;
+  }
+
+  .perusahaan-detail-logo {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.18);
+  }
+
+  .perusahaan-detail-body {
+    padding-top: 3.25rem;
+  }
+
+  .perusahaan-detail-logo-img {
+    display: inline-block;
+
+    img,
+    .avatar-md {
+      padding: 6px;
+      border: 2px dashed $primary;
+      object-fit: cover;
+    }
+  }
+
+  .perusahaan-detail-deskripsi {
+    line-height: 1.7;
+    font-size: 0.95rem;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .perusahaan-detail-contact {
+    font-size: 0.9rem;
+    color: #475569;
+  }
+
+  .perusahaan-detail-kuota-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .perusahaan-detail-kuota-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .perusahaan-detail-kuota-label,
+  .perusahaan-detail-kuota-value {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    background-color: #f1f5f9;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .perusahaan-detail-kuota-value {
+    flex: 0 0 72px;
+    text-align: center;
+  }
+}
+
+.modal-verifikasi-dokumen {
+  max-width: 1080px;
+}
+
+.modal-verifikasi-dokumen-content {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+}
+
+.modal-verifikasi-dokumen-content > .modal-body {
+  padding: 0;
+}
+
+.modal-verifikasi-dokumen-body {
+  min-height: 560px;
+  height: min(82vh, 620px);
+
+  > [class*='col-'] {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+.modal-verifikasi-dokumen-preview-wrap {
+  background: #fff;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-verifikasi-dokumen-preview {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #fff;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.modal-verifikasi-dokumen-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  transform-origin: top left;
+}
+
+.modal-verifikasi-dokumen-zoom {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.35rem;
+  background: rgba(15, 23, 42, 0.72);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.modal-verifikasi-dokumen-form-wrap {
+  background: #fff;
+  border-left: 1px solid #e2e8f0;
+  height: 100%;
+}
+
+.modal-verifikasi-dokumen-form-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+}
+
+.modal-verifikasi-dokumen-form {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+
+.modal-verifikasi-dokumen-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+  .modal-verifikasi-dokumen {
+    max-width: calc(100% - 1rem);
+    margin: 0.5rem auto;
+  }
+
+  .modal-verifikasi-dokumen-body {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+  }
+
+  .modal-verifikasi-dokumen-preview-wrap {
+    height: min(42vh, 320px);
+    min-height: 220px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .modal-verifikasi-dokumen-form-wrap {
+    height: auto;
+    border-left: 0;
+  }
+
+  .modal-verifikasi-dokumen-form-inner {
+    height: auto;
+    padding: 1rem;
+  }
+
+  .modal-verifikasi-dokumen-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.dokumen-persetujuan-indicator {
+  cursor: default;
+  pointer-events: none;
+  opacity: 1;
+
+  &:disabled,
+  &.disabled {
+    opacity: 1;
+  }
+}
+
+.dokumen-persetujuan-belum {
+  &,
+  &:disabled,
+  &.disabled {
+    color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    background-color: #fff !important;
+  }
+}
+
+.dokumen-persetujuan-revisi {
+  &,
+  &:disabled,
+  &.disabled {
+    color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    background-color: #fff !important;
+  }
+}
+
+.dokumen-persetujuan-diverifikasi {
+  &,
+  &:disabled,
+  &.disabled {
+    color: #198754 !important;
+    border-color: #198754 !important;
+    background-color: #fff !important;
+  }
+}
