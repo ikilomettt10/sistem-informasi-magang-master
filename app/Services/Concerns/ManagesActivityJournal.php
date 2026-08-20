@@ -116,7 +116,14 @@ trait ManagesActivityJournal
         abort_unless($user, 401);
 
         if ($role === 'Mahasiswa') {
-            return $user->userable->id;
+            $mahasiswa = $user->userable;
+            abort_unless(
+                $mahasiswa instanceof Mahasiswa,
+                403,
+                'Data mahasiswa untuk akun ini tidak ditemukan. Hubungi administrator.'
+            );
+
+            return $mahasiswa->id;
         }
 
         if (in_array($role, ['Koordinator_Magang', 'Super_Admin'])) {

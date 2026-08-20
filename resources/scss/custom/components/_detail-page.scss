@@ -335,6 +335,7 @@
     height: 220px;
     overflow: hidden;
     position: relative;
+    background: linear-gradient(135deg, #4c6fff 0%, #3b5de7 55%, #243b9b 100%);
 
     .carousel,
     .carousel-inner,
@@ -344,6 +345,7 @@
 
     .perusahaan-detail-banner-img,
     .perusahaan-detail-banner-image {
+      display: block;
       height: 100%;
       width: 100%;
       object-fit: cover;

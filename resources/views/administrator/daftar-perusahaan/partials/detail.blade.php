@@ -1,11 +1,8 @@
 @php
-    $galeriImages = $perusahaan->galeris->map(
-        fn ($galeri) => asset('storage/images/perusahaan/galeri/' . $galeri->file),
-    );
-    $defaultBanner = settingAsset('app_bg');
-    $logoUrl = $perusahaan->logo
-        ? asset('storage/images/perusahaan/logo/' . $perusahaan->logo)
-        : null;
+    $defaultBanner = perusahaanDefaultBannerUrl();
+    $defaultLogo = perusahaanDefaultLogoUrl();
+    $galeriImages = perusahaanBannerUrls($perusahaan);
+    $logoUrl = perusahaanLogoUrl($perusahaan->logo);
 @endphp
 
 <div class="row perusahaan-detail">
@@ -14,53 +11,44 @@
             <div class="card-body p-0">
                 <div class="perusahaan-detail-header">
                     <div class="perusahaan-detail-banner">
-                        @if ($galeriImages->isNotEmpty())
-                            @if ($galeriImages->count() > 1)
-                                <div id="perusahaanGaleriCarousel-{{ $perusahaan->id }}" class="carousel slide h-100"
-                                    data-bs-ride="carousel">
-                                    <div class="carousel-inner h-100">
-                                        @foreach ($galeriImages as $index => $image)
-                                            <div class="carousel-item h-100 {{ $index === 0 ? 'active' : '' }}">
-                                                <img src="{{ $image }}" alt="Galeri {{ $perusahaan->nama_perusahaan }}"
-                                                    class="perusahaan-detail-banner-img d-block w-100">
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    <button class="carousel-control-prev" type="button"
-                                        data-bs-target="#perusahaanGaleriCarousel-{{ $perusahaan->id }}"
-                                        data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                    </button>
-                                    <button class="carousel-control-next" type="button"
-                                        data-bs-target="#perusahaanGaleriCarousel-{{ $perusahaan->id }}"
-                                        data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                    </button>
+                        @if ($galeriImages->count() > 1)
+                            <div id="perusahaanGaleriCarousel-{{ $perusahaan->id }}" class="carousel slide h-100"
+                                data-bs-ride="carousel">
+                                <div class="carousel-inner h-100">
+                                    @foreach ($galeriImages as $index => $image)
+                                        <div class="carousel-item h-100 {{ $index === 0 ? 'active' : '' }}">
+                                            <img src="{{ $image }}" alt="Galeri {{ $perusahaan->nama_perusahaan }}"
+                                                class="perusahaan-detail-banner-img d-block w-100"
+                                                onerror="this.onerror=null;this.src='{{ $defaultBanner }}';">
+                                        </div>
+                                    @endforeach
                                 </div>
-                            @else
-                                <div class="perusahaan-detail-banner-image"
-                                    style="background-image: url('{{ $galeriImages->first() }}');"></div>
-                            @endif
+                                <button class="carousel-control-prev" type="button"
+                                    data-bs-target="#perusahaanGaleriCarousel-{{ $perusahaan->id }}"
+                                    data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button"
+                                    data-bs-target="#perusahaanGaleriCarousel-{{ $perusahaan->id }}"
+                                    data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
                         @else
-                            <div class="perusahaan-detail-banner-image"
-                                style="background-image: url('{{ $defaultBanner }}');"></div>
+                            <img src="{{ $galeriImages->first() }}" alt="{{ $perusahaan->nama_perusahaan }}"
+                                class="perusahaan-detail-banner-img"
+                                onerror="this.onerror=null;this.src='{{ $defaultBanner }}';">
                         @endif
                     </div>
 
                     <div class="perusahaan-detail-logo-wrap">
-                        @if ($logoUrl)
-                            <a href="#" data-bs-toggle="modal" data-bs-target="#logoModalDetail">
-                                <img src="{{ $logoUrl }}" alt="{{ $perusahaan->nama_perusahaan }}"
-                                    class="perusahaan-detail-logo rounded-circle border border-4 border-white bg-white">
-                            </a>
-                        @else
-                            <span
-                                class="perusahaan-detail-logo rounded-circle border border-4 border-white bg-light d-inline-flex align-items-center justify-content-center text-muted">
-                                <i class="mdi mdi-domain font-size-24"></i>
-                            </span>
-                        @endif
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#logoModalDetail">
+                            <img src="{{ $logoUrl }}" alt="{{ $perusahaan->nama_perusahaan }}"
+                                class="perusahaan-detail-logo rounded-circle border border-4 border-white bg-white"
+                                onerror="this.onerror=null;this.src='{{ $defaultLogo }}';">
+                        </a>
                     </div>
                 </div>
 
@@ -95,15 +83,9 @@
         <div class="card border shadow-none mb-4">
             <div class="card-body text-center">
                 <div class="perusahaan-detail-logo-img mb-3">
-                    @if ($logoUrl)
-                        <img src="{{ $logoUrl }}" alt="{{ $perusahaan->nama_perusahaan }}"
-                            class="avatar-md mx-auto rounded-circle bg-white">
-                    @else
-                        <span
-                            class="avatar-md mx-auto rounded-circle bg-light d-inline-flex align-items-center justify-content-center text-muted">
-                            <i class="mdi mdi-domain font-size-24"></i>
-                        </span>
-                    @endif
+                    <img src="{{ $logoUrl }}" alt="{{ $perusahaan->nama_perusahaan }}"
+                        class="avatar-md mx-auto rounded-circle bg-white"
+                        onerror="this.onerror=null;this.src='{{ $defaultLogo }}';">
                 </div>
 
                 <h6 class="fw-bold text-uppercase mb-4">{{ $perusahaan->nama_perusahaan }}</h6>
@@ -152,18 +134,17 @@
     </div>
 </div>
 
-@if ($logoUrl)
-    <div class="modal fade" id="logoModalDetail" tabindex="-1" aria-labelledby="logoModalDetailLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="logoModalDetailLabel">{{ $perusahaan->nama_perusahaan }}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <img src="{{ $logoUrl }}" alt="{{ $perusahaan->nama_perusahaan }}" class="img-fluid rounded">
-                </div>
+<div class="modal fade" id="logoModalDetail" tabindex="-1" aria-labelledby="logoModalDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="logoModalDetailLabel">{{ $perusahaan->nama_perusahaan }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="{{ $logoUrl }}" alt="{{ $perusahaan->nama_perusahaan }}" class="img-fluid rounded"
+                    onerror="this.onerror=null;this.src='{{ $defaultLogo }}';">
             </div>
         </div>
     </div>
-@endif
+</div>

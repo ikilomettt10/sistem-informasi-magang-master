@@ -34,7 +34,15 @@ class UserPolicy
         }
 
         if (isActiveRole('Koordinator_Magang')) {
-            return $user->can('create-users') || $user->can('update-users');
+            if (! $user->can('create-users') && ! $user->can('update-users')) {
+                return false;
+            }
+
+            if (! resolveUserJurusanId() && ! $user->hasRole('Super_Admin')) {
+                return false;
+            }
+
+            return true;
         }
 
         return false;
@@ -76,7 +84,7 @@ class UserPolicy
 
         $actorJurusanId = resolveUserJurusanId();
         if (! $actorJurusanId) {
-            return false;
+            return $actor->hasRole('Super_Admin');
         }
 
         $target->loadMissing(['userable']);

@@ -29,6 +29,12 @@
                     </div>
                     <hr>
                     @include('administrator.layout.partials.flash-alerts')
+                    @if ($jurusanMissing ?? false)
+                        <div class="alert alert-warning" role="alert">
+                            Akun Koordinator Magang belum tertaut ke data dosen/jurusan, sehingga daftar pengguna tidak dapat ditampilkan.
+                            Hubungkan akun ini ke data dosen yang memiliki jurusan, lalu muat ulang halaman.
+                        </div>
+                    @endif
                     <div class="table-responsive">
                         <table class="table table-striped" id="datatable">
                             <thead>

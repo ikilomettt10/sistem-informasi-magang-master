@@ -39,6 +39,7 @@ class UserController extends Controller
             'perusahaans' => $data['perusahaans'],
             'actorJurusanId' => $data['actorJurusanId'],
             'hideJurusanForm' => $data['hideJurusanForm'],
+            'jurusanMissing' => $data['jurusanMissing'],
             'userFormConfig' => $data['userFormConfig'],
         ]);
     }

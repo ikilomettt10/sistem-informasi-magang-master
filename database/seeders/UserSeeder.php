@@ -15,10 +15,15 @@ class UserSeeder extends Seeder
             [
                 'name' => 'root',
                 'email' => 'root@gmail.com',
-                'password' => Hash::make('root'),
+                'password' => Hash::make('Poliwangi#2k26!'),
                 'image' => 'default.png',
             ]
         );
+
+        $superAdmin->forceFill([
+            'password' => Hash::make('Poliwangi#2k26!'),
+        ])->save();
+
         $superAdmin->syncRoles(['Super_Admin']);
     }
 }

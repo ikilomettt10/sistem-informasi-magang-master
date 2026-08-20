@@ -6,6 +6,7 @@
  */
 require_once __DIR__ . '/AuthRolesHelper.php';
 require_once __DIR__ . '/SettingsAssetsHelper.php';
+require_once __DIR__ . '/PerusahaanAssetsHelper.php';
 require_once __DIR__ . '/DosenHelper.php';
 require_once __DIR__ . '/KelompokStatusHelper.php';
 require_once __DIR__ . '/UserScopeHelper.php';

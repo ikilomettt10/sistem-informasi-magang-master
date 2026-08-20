@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Logo perusahaan default">
+  <rect width="256" height="256" rx="128" fill="#eef2ff"/>
+  <circle cx="128" cy="128" r="108" fill="#3b5de7"/>
+  <g fill="#ffffff">
+    <rect x="78" y="98" width="100" height="86" rx="6"/>
+    <rect x="108" y="72" width="40" height="26" rx="4"/>
+    <rect x="92" y="112" width="16" height="16" rx="2" fill="#dbe4ff"/>
+    <rect x="120" y="112" width="16" height="16" rx="2" fill="#dbe4ff"/>
+    <rect x="148" y="112" width="16" height="16" rx="2" fill="#dbe4ff"/>
+    <rect x="92" y="138" width="16" height="16" rx="2" fill="#dbe4ff"/>
+    <rect x="120" y="138" width="16" height="16" rx="2" fill="#dbe4ff"/>
+    <rect x="148" y="138" width="16" height="16" rx="2" fill="#dbe4ff"/>
+    <rect x="116" y="160" width="24" height="24" rx="3" fill="#1e3a8a"/>
+  </g>
+</svg>

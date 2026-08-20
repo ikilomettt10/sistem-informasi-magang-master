@@ -46,7 +46,8 @@ class AuthController extends Controller
         $user = getInfoLogin();
         abort_unless($user, 403);
 
-        if ($user->hasRole('Super_Admin') || $user->hasRole($role)) {
+        $allowed = getAvailableRoles();
+        if (in_array($role, $allowed, true)) {
             session(['switchRoles' => $role]);
 
             return redirect()->route('apps.dashboard');

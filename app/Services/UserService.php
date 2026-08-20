@@ -49,17 +49,16 @@ class UserService
     {
         $assignableRoles = assignableUserRoleNames();
         $actorJurusanId = isActiveRole('Koordinator_Magang') ? resolveUserJurusanId() : null;
+        $jurusanMissing = $this->koordinatorMagangMissingJurusan();
 
-        if (isActiveRole('Koordinator_Magang')) {
-            abort_unless($actorJurusanId, 403, 'Akun Koordinator Magang belum tertaut ke data dosen/jurusan.');
-        }
-
-        $users = User::with(['roles', 'userable'])
-            ->whereHas('roles', function ($q) {
-                $q->whereNotIn('name', ['Super_Admin']);
-            })
-            ->when($actorJurusanId, fn (Builder $query) => $this->applyKoordinatorMagangScope($query, $actorJurusanId))
-            ->get();
+        $users = $jurusanMissing
+            ? collect()
+            : User::with(['roles', 'userable'])
+                ->whereHas('roles', function ($q) {
+                    $q->whereNotIn('name', ['Super_Admin']);
+                })
+                ->when($actorJurusanId, fn (Builder $query) => $this->applyKoordinatorMagangScope($query, $actorJurusanId))
+                ->get();
 
         $jurusanQuery = Jurusan::query()->orderBy('nama');
         if ($actorJurusanId) {
@@ -80,7 +79,7 @@ class UserService
         }
 
         $programStudis = $programStudiQuery->get(['id', 'nama', 'display', 'jurusan_id']);
-        $hideJurusanForm = isActiveRole('Koordinator_Magang');
+        $hideJurusanForm = isActiveRole('Koordinator_Magang') && $actorJurusanId !== null;
 
         return [
             'users' => $users,
@@ -90,6 +89,7 @@ class UserService
             'perusahaans' => $perusahaanQuery->get(['id', 'nama_perusahaan']),
             'actorJurusanId' => $actorJurusanId,
             'hideJurusanForm' => $hideJurusanForm,
+            'jurusanMissing' => $jurusanMissing,
             'userFormConfig' => [
                 'hideJurusan' => $hideJurusanForm,
                 'actorJurusanId' => $actorJurusanId,
@@ -272,7 +272,14 @@ class UserService
         }
 
         $actorJurusanId = resolveUserJurusanId();
-        abort_unless($actorJurusanId, 403, 'Akun Koordinator Magang belum tertaut ke data dosen/jurusan.');
+        if (! $actorJurusanId) {
+            if ($this->actorHasSuperAdminRole()) {
+                return;
+            }
+
+            abort(403, 'Akun Koordinator Magang belum tertaut ke data dosen/jurusan.');
+        }
+
         abort_unless(
             $this->isUserInKoordinatorMagangScope($user, $actorJurusanId),
             403,
@@ -282,18 +289,16 @@ class UserService
 
     private function exportFilename(): string
     {
-        if (! isActiveRole('Koordinator_Magang')) {
+        $jurusanId = isActiveRole('Koordinator_Magang') ? resolveUserJurusanId() : null;
+        if (! $jurusanId) {
             return 'Pengguna-Magang-Periode-Semua-Jurusan.xlsx';
         }
 
-        $jurusanId = resolveUserJurusanId();
-        $periode = $jurusanId
-            ? PeriodeMagang::query()
-                ->where('id_jurusan', $jurusanId)
-                ->where('is_active', true)
-                ->orderByDesc('id')
-                ->first()
-            : null;
+        $periode = PeriodeMagang::query()
+            ->where('id_jurusan', $jurusanId)
+            ->where('is_active', true)
+            ->orderByDesc('id')
+            ->first();
 
         if (! $periode) {
             return 'Pengguna-Magang-Periode-Tidak-Aktif.xlsx';
@@ -303,6 +308,18 @@ class UserService
         $label = trim((string) $label, '-');
 
         return 'Pengguna-Magang-Periode-'.($label !== '' ? $label : 'Tidak-Aktif').'.xlsx';
+    }
+
+    private function actorHasSuperAdminRole(): bool
+    {
+        return (bool) getInfoLogin()?->hasRole('Super_Admin');
+    }
+
+    private function koordinatorMagangMissingJurusan(): bool
+    {
+        return isActiveRole('Koordinator_Magang')
+            && ! resolveUserJurusanId()
+            && ! $this->actorHasSuperAdminRole();
     }
 
     private function applyKoordinatorMagangScope(Builder $query, int $jurusanId): Builder
@@ -386,8 +403,11 @@ class UserService
 
         if (isActiveRole('Koordinator_Magang')) {
             $actorJurusanId = resolveUserJurusanId();
-            abort_unless($actorJurusanId, 403, 'Akun Koordinator Magang belum tertaut ke data dosen/jurusan.');
-            $idJurusan = $actorJurusanId;
+            if ($actorJurusanId) {
+                $idJurusan = $actorJurusanId;
+            } elseif (! $this->actorHasSuperAdminRole()) {
+                throw new \Exception('Akun Koordinator Magang belum tertaut ke data dosen/jurusan.');
+            }
         }
 
         $needsJurusan = collect($roles)->intersect([...self::DOSEN_ROLES, 'Mahasiswa'])->isNotEmpty();
@@ -419,7 +439,7 @@ class UserService
             }
         }
 
-        if ($idPerusahaan && isActiveRole('Koordinator_Magang')) {
+        if ($idPerusahaan && isActiveRole('Koordinator_Magang') && $idJurusan) {
             $inScope = Perusahaan::query()
                 ->where('id', $idPerusahaan)
                 ->whereHas('perusahaanProdis.programStudi', fn ($q) => $q->where('jurusan_id', $idJurusan))

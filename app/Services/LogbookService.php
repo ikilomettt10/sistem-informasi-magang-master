@@ -237,6 +237,12 @@ class LogbookService
     private function mahasiswaIndexPayload(User $user): array
     {
         $mahasiswaLogin = $user->userable;
+        abort_unless(
+            $mahasiswaLogin instanceof Mahasiswa,
+            403,
+            'Data mahasiswa untuk akun ini tidak ditemukan. Hubungi administrator.'
+        );
+
         [$mulaiMagang, $akhirMagang] = $this->syncMahasiswaMagangDateWindow($mahasiswaLogin);
         $terdaftarPerusahaan = filled($mahasiswaLogin->kelompokMagang?->id_perusahaan)
             && $mahasiswaLogin->kelompokMagang?->status === 'berjalan';

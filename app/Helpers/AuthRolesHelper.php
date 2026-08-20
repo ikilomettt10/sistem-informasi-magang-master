@@ -105,7 +105,8 @@ if (! function_exists('getAvailableRoles')) {
 
             return array_values(array_filter(
                 getProgrammedRoles(),
-                fn (string $role) => in_array($role, $existingRoles, true)
+                fn (string $role) => $role !== 'Mahasiswa'
+                    && in_array($role, $existingRoles, true)
             ));
         }
 

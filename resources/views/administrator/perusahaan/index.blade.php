@@ -38,13 +38,10 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>
-                                            @if ($item->logo)
-                                                <img src="{{ asset('storage/images/perusahaan/logo/' . $item->logo) }}"
-                                                    alt="Logo" class="rounded" width="48" height="48"
-                                                    style="object-fit: cover;">
-                                            @else
-                                                <span class="text-muted small">-</span>
-                                            @endif
+                                            <img src="{{ perusahaanLogoUrl($item->logo) }}"
+                                                alt="Logo" class="rounded" width="48" height="48"
+                                                style="object-fit: cover;"
+                                                onerror="this.onerror=null;this.src='{{ perusahaanDefaultLogoUrl() }}';">
                                         </td>
                                         <td>
                                             <p class="m-0 mb-0 fw-semibold text-dark">{{ $item->nama_perusahaan }}</p>

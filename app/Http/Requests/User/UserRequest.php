@@ -21,7 +21,8 @@ class UserRequest extends FormRequest
         $isStore = $this->isStore();
         $ignoreUser = $this->route('user');
         $isKoordinatorMagang = isActiveRole('Koordinator_Magang');
-        $needsJurusan = ! $isKoordinatorMagang
+        $lockedJurusan = $isKoordinatorMagang && resolveUserJurusanId();
+        $needsJurusan = ! $lockedJurusan
             && collect($roles)->intersect([...UserService::DOSEN_ROLES, 'Mahasiswa'])->isNotEmpty();
         $needsProdi = in_array('Mahasiswa', $roles, true) || in_array('Koordinator_Prodi', $roles, true);
         $needsPerusahaan = in_array('Pembimbing_Lapang', $roles, true);
