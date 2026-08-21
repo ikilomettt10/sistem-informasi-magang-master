@@ -1,109 +1,193 @@
-Berikut adalah draf panduan kolaborasi yang sudah disederhanakan, disesuaikan dengan alur cepat (jalan pintas) yang kita diskusikan, dan diformat khusus agar rapi saat kamu *copy-paste* ke dalam file `README.md` di GitHub.
+# Sistem Informasi Magang
 
-***
+Aplikasi web berbasis Laravel untuk mengelola seluruh alur magang mahasiswa, mulai dari pendaftaran, monitoring kegiatan, hingga pemberkasan dan penilaian akhir. Sistem ini mendukung multi-peran dengan hak akses berbeda untuk administrator kampus, dosen, pembimbing lapangan, dan mahasiswa.
 
-# Panduan Kolaborasi Git - Sistem Informasi Magang
+## Fitur Utama
 
-Repositori ini menggunakan strategi **3 Branch** untuk mempermudah kolaborasi tim pengembangan Sistem Informasi Monitoring Magang berbasis Laravel.
+### Master Data
+- Jurusan dan Program Studi
+- Data Mahasiswa dan Dosen
+- Data Perusahaan mitra magang
+- Jenis Dokumen
+- Kuota Dosen per periode magang
 
-### Struktur Branch
-* **`main`**: Branch utama yang berisi kode stabil dan final. **Dilarang keras** melakukan *coding* atau edit file langsung di branch ini. Branch ini dikunci (Protected) dan hanya bisa menerima kode melalui *Pull Request*.
-* **`rouf`**: Ruang kerja khusus untuk Rouf.
-* **`ardian`**: Ruang kerja khusus untuk Ardian.
+### Pendaftaran & Monitoring Magang
+- Periode Magang (pengaturan periode aktif)
+- Persyaratan Magang dan Surat Izin Prodi
+- Pendaftaran Magang (administrator dan mahasiswa)
+- Plotting Dosen Pembimbing
+- Kelompok Magang
+- Pembatalan Pendaftaran dan Pengunduran Anggota
+- Visitasi ke lokasi magang
 
----
+### Kegiatan Magang
+- Logbook harian dengan validasi pembimbing lapangan
+- Pembimbingan oleh dosen pembimbing
+- Jadwal dan pengelolaan Ujian Magang
+- Penilaian magang (kriteria, bobot, dan rekapitulasi)
 
-## TAHAP 1: Persiapan Proyek (Setup Awal)
+### Pemberkasan
+- Pengumpulan dan verifikasi dokumen magang
+- Monitoring pemberkasan untuk koordinator prodi dan jurusan
+- Ekspor data (PDF/Excel)
 
-*Bagian A hanya dilakukan oleh Pemilik Repositori (Rouf).*
+### Lainnya
+- Daftar Perusahaan untuk mahasiswa memilih lokasi magang
+- Manajemen Pengguna dan Role (RBAC)
+- Pengaturan Aplikasi (nama, logo, email, template dokumen)
+- Panduan penggunaan sistem
+- Lupa password melalui email
+- Switch role untuk pengguna dengan lebih dari satu peran
 
-**A. Inisialisasi Repositori (Sudah Selesai)**
-1. Membuat repositori di GitHub.
-2. Melakukan `git init`, `add`, `commit`, dan `push` folder Laravel lokal ke branch `main`.
-3. Membuat branch `rouf` dan `ardian`.
-4. Mengaktifkan *Branch Protection Rule* pada `main` (Wajib Pull Request & 1 Approval).
-5. Mengundang kolaborator ke repositori.
+## Peran Pengguna
 
-**B. Persiapan di Komputer Kolaborator (Oleh Ardian)**
-Ardian wajib menjalankan perintah berikut di terminal komputernya untuk memulai pengerjaan:
+| Peran | Keterangan singkat |
+|---|---|
+| **Super Admin** | Akses penuh termasuk manajemen role dan pengaturan aplikasi |
+| **Koordinator Magang** | Mengelola periode, pendaftaran, plotting, monitoring, dan penilaian |
+| **Koordinator Jurusan** | Monitoring pemberkasan tingkat jurusan |
+| **Koordinator Prodi** | Monitoring pemberkasan dan persetujuan penilaian tingkat prodi |
+| **Admin Prodi** | Persyaratan magang, surat izin prodi, dan pemberkasan prodi |
+| **Dosen Pembimbing** | Validasi pembimbingan, ujian, dan penilaian mahasiswa bimbingan |
+| **Pembimbing Lapang** | Validasi logbook mahasiswa di perusahaan |
+| **Mahasiswa** | Pendaftaran magang, logbook, pembimbingan, ujian, dan pemberkasan |
+
+## Teknologi
+
+- **Backend:** PHP 8.2+, Laravel 11
+- **Database:** MySQL
+- **Frontend:** Bootstrap 5, Vite, jQuery, DataTables, ApexCharts
+- **Paket utama:**
+  - [spatie/laravel-permission](https://github.com/spatie/laravel-permission) — manajemen role & permission
+  - [barryvdh/laravel-dompdf](https://github.com/barryvdh/laravel-dompdf) — ekspor PDF
+  - [maatwebsite/excel](https://github.com/SpartnerNL/Laravel-Excel) — ekspor Excel
+  - [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/simple-qrcode) — QR Code
+
+## Persyaratan
+
+- PHP >= 8.2 dengan ekstensi: BCMath, Ctype, Fileinfo, JSON, Mbstring, OpenSSL, PDO, Tokenizer, XML
+- Composer
+- Node.js & npm
+- MySQL 5.7+ / MariaDB 10.3+
+- Web server (Apache/Nginx) atau [Laragon](https://laragon.org/) untuk pengembangan lokal
+
+## Instalasi
+
 ```bash
-# 1. Unduh proyek ke komputer lokal
-git clone URL_REPO_GITHUB.git
-
-# 2. Masuk ke folder proyek
+# 1. Clone repositori
+git clone <URL_REPO>.git
 cd sistem-informasi-mki-master-1
 
-# 3. Instal dependensi framework Laravel
+# 2. Instal dependensi PHP
 composer install
 
-# 4. Siapkan file environment
+# 3. Instal dependensi frontend
+npm install
+
+# 4. Salin dan konfigurasi environment
 cp .env.example .env
 php artisan key:generate
 ```
-*(Catatan: Buat database di MySQL lokal dan sesuaikan nama database pada file `.env`)*
 
----
+Edit file `.env` dan sesuaikan koneksi database:
 
-## TAHAP 2: Siklus Kerja Harian (Coding)
-
-Ini adalah alur wajib yang dilakukan sehari-hari saat menulis kode. Pastikan selalu bekerja di branch masing-masing!
-
-**1. Masuk ke Branch Pribadi**
-Buka terminal VS Code dan pastikan kamu berada di ruang kerjamu:
-```bash
-# Untuk Rouf:
-git checkout rouf
-
-# Untuk Ardian:
-git checkout ardian
+```env
+DB_DATABASE=sistem_informasi_magang
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
-**2. Tulis Kode dan Simpan Perubahan**
-Setelah selesai mengerjakan fitur atau perbaikan, simpan ke Git lokal:
+Buat database kosong di MySQL, lalu jalankan migrasi dan seeder:
+
 ```bash
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+```
+
+Build aset frontend:
+
+```bash
+# Produksi
+npm run build
+
+# Pengembangan (hot reload)
+npm run dev
+```
+
+Akses aplikasi melalui web server lokal, misalnya `http://sistem-informasi-mki-master-1.test` (Laragon) atau `http://localhost`.
+
+### Konfigurasi Email
+
+Fitur lupa password membutuhkan konfigurasi SMTP di file `.env`. Untuk pengujian lokal, gunakan [Mailpit](https://github.com/axllent/mailpit) atau set `MAIL_MAILER=log`.
+
+## Akun Default (Development)
+
+Setelah menjalankan seeder, tersedia akun Super Admin awal. Lihat kredensial di `database/seeders/UserSeeder.php`.
+
+| Field | Nilai |
+|---|---|
+| Username | `root` |
+| Email | `root@gmail.com` |
+
+> **Catatan:** Ganti password default sebelum deploy ke lingkungan produksi.
+
+## Struktur Direktori Penting
+
+```
+app/
+├── Http/Controllers/     # Controller per modul
+├── Models/               # Model Eloquent
+├── Policies/             # Kebijakan otorisasi
+├── Services/             # Logika bisnis
+└── Support/              # Helper navigasi & utilitas
+
+database/
+├── migrations/           # Skema database
+└── seeders/              # Data awal (role, permission, setting)
+
+resources/
+├── views/                # Blade templates
+└── scss/                 # Stylesheet
+
+routes/
+└── apps/                 # Route per modul aplikasi
+```
+
+## Kolaborasi Git
+
+Repositori menggunakan strategi branch untuk kolaborasi tim:
+
+| Branch | Keterangan |
+|---|---|
+| `main` | Kode stabil. Hanya menerima perubahan melalui Pull Request |
+| `rouf` | Branch kerja Rouf |
+| `ardian` | Branch kerja Ardian |
+
+### Alur kerja harian
+
+```bash
+# Pindah ke branch pribadi
+git checkout rouf   # atau: git checkout ardian
+
+# Simpan perubahan
 git add .
-git commit -m "Deskripsikan perubahan di sini (contoh: Membuat fitur login admin)"
-```
-
-**3. Unggah ke GitHub**
-Kirim hasil kerjamu ke branch pribadimu di server GitHub:
-```bash
+git commit -m "Deskripsi perubahan"
 git push origin nama-branch-kamu
 ```
 
----
-
-## TAHAP 3: Memadukan Kode (Pull Request)
-
-Lakukan tahap ini setiap kali satu fitur selesai dikerjakan agar kode segera terpusat di `main` dan tidak terlalu lama menumpuk.
-
-1. Buka halaman repositori di GitHub.
-2. Klik tombol **Compare & pull request** yang muncul setelah kamu melakukan *push*.
-3. Pastikan arah penggabungan sudah benar: `base: main` <- `compare: rouf` (atau `ardian`).
-4. Beri judul yang jelas dan klik **Create pull request**.
-5. **Review & Approve:** Minta rekan kerjamu untuk membuka Pull Request tersebut, melihat perubahan di tab *Files changed*, lalu memberikan **Approve**.
-6. Setelah di-approve, tombol **Merge pull request** akan berwarna hijau. Klik tombol tersebut untuk memadukan kodemu ke `main`.
-
----
-
-## TAHAP 4: Sinkronisasi Wajib (Jalan Pintas)
-
-**SANGAT PENTING:** Setelah kode berhasil di-merge ke `main` di GitHub, **kedua anggota tim** wajib memperbarui kode di laptop masing-masing agar tidak terjadi bentrok (*conflict*).
-
-Jalankan perintah ini di terminal VS Code sambil tetap berada di dalam branch pribadi (`rouf` atau `ardian`):
+### Sinkronisasi setelah merge ke main
 
 ```bash
-# 1. Tarik dan otomatis gabungkan pembaruan dari main GitHub ke branch kamu
 git pull origin main
-
-# 2. Unggah hasil pembaruan tersebut agar branch pribadimu di GitHub ikut terupdate
 git push origin nama-branch-kamu
 ```
-Setelah langkah ini, komputermu sudah memiliki versi kode yang paling baru dan kamu siap kembali ke **Tahap 2** untuk membuat fitur selanjutnya.
 
----
+### Aturan penting
+1. Jangan melakukan coding langsung di branch `main`.
+2. Jika `git push` ditolak (`rejected`), jalankan `git pull origin nama-branch-kamu` terlebih dahulu.
+3. Komunikasikan file yang sedang dikerjakan agar tidak terjadi konflik.
 
-### ⚠️ Aturan Emas (Golden Rules)
-1. **Jangan pernah *coding* di branch `main`.** Akses branch `main` di lokal (`git checkout main`) hanya digunakan jika ingin mendemonstrasikan aplikasi yang sudah stabil (misalnya saat bimbingan Tugas Akhir).
-2. Jika menemui *error* merah saat melakukan `git push` bertuliskan `[rejected] fetch first`, itu artinya branch-mu tertinggal. Lakukan `git pull origin nama-branch-kamu` terlebih dahulu, lalu lakukan `git push` kembali.
-3. Selalu komunikasikan file apa yang sedang dikerjakan agar tidak mengedit baris kode yang sama di waktu yang bersamaan.
+## Lisensi
+
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
